@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "slug": "eeg-electrode-motion-digital-twin",
+  "title": "EEG Electrode Motion Digital Twin",
+  "tagline": "Motion-driven Unity simulation of scalp electrode behaviour",
+  "description": "A visual portfolio showcase of an EEG electrode digital twin combining prescribed head-motion replay, distributed scalp placement, validation scenes, and simulation-experiment comparison.",
+  "visibility": "portfolio-media-only",
+  "source_available": false,
+  "media": {
+    "hero": {
+      "path": "artifacts/gallery/hero.png",
+      "alt": "Dark technical concept render of a digital human head with orange scalp electrodes and motion trails"
+    },
+    "demo": {
+      "path": "artifacts/gallery/demo.gif",
+      "alt": "Looping montage of EEG electrode placement, motion replay, and Unity validation scenes"
+    },
+    "gallery": [
+      {
+        "path": "artifacts/gallery/simulation-overview.png",
+        "alt": "Top-down Unity view of distributed scalp electrodes"
+      },
+      {
+        "path": "artifacts/gallery/motion-replay.png",
+        "alt": "Unity view of prescribed head motion replay with scalp electrodes"
+      },
+      {
+        "path": "artifacts/gallery/validation-scenes.png",
+        "alt": "Four-panel montage of Unity validation scenes"
+      },
+      {
+        "path": "artifacts/gallery/validation-results.png",
+        "alt": "Bar charts comparing head and frontal-electrode correlation and RMSE"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Head replay correlation (x/y/z)",
+      "value": "0.991 / 0.955 / 0.953"
+    },
+    {
+      "label": "Frontal electrode RMSE (x/y/z)",
+      "value": "1.024 / 1.823 / 0.689 mm"
+    }
+  ],
+  "highlights": [
+    "Motion-driven human-head replay",
+    "Distributed scalp electrode simulation",
+    "Repeatable validation scenes",
+    "Measured-versus-simulated result comparison"
+  ],
+  "tags": [
+    "Unity",
+    "digital twin",
+    "EEG",
+    "simulation",
+    "motion tracking",
+    "validation"
+  ],
+  "disclosure": "Project source, datasets, logs, calibration material, optimisation runs, and technical report are intentionally excluded."
+}
+

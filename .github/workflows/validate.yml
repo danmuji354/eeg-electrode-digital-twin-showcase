@@ -1,0 +1,61 @@
+name: Validate showcase assets
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check media, manifest, and public scope
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import struct
+          from pathlib import Path
+
+          root = Path('.')
+          gallery = root / 'artifacts' / 'gallery'
+          expected = {
+              'hero.png': (1600, 900),
+              'simulation-overview.png': (1600, 900),
+              'motion-replay.png': (1600, 900),
+              'validation-scenes.png': (1600, 900),
+              'validation-results.png': (1600, 1200),
+          }
+
+          for name, dimensions in expected.items():
+              path = gallery / name
+              data = path.read_bytes()
+              assert data[:8] == b'\x89PNG\r\n\x1a\n', f'{name}: invalid PNG'
+              width, height = struct.unpack('>II', data[16:24])
+              assert (width, height) == dimensions, (name, width, height)
+
+          gif = (gallery / 'demo.gif').read_bytes()
+          assert gif[:6] in (b'GIF87a', b'GIF89a'), 'demo.gif: invalid GIF'
+          frame_count = gif.count(b'\x21\xf9\x04')
+          assert 80 <= frame_count <= 100, f'demo.gif: {frame_count} frames'
+
+          manifest = json.loads((root / 'showcase.json').read_text())
+          paths = [manifest['media']['hero']['path'], manifest['media']['demo']['path']]
+          paths.extend(item['path'] for item in manifest['media']['gallery'])
+          assert all((root / path).is_file() for path in paths)
+          assert manifest['source_available'] is False
+
+          forbidden = {'.cs', '.unity', '.prefab', '.asset', '.csv', '.fbx', '.blend', '.py', '.ipynb'}
+          leaked = [str(path) for path in root.rglob('*') if path.is_file() and path.suffix.lower() in forbidden]
+          assert not leaked, f'non-showcase files found: {leaked}'
+
+          oversized = [
+              str(path) for path in root.rglob('*')
+              if path.is_file() and os.path.getsize(path) > 25 * 1024 * 1024
+          ]
+          assert not oversized, f'files exceed 25 MiB: {oversized}'
+          print(f'validated {len(paths)} media references and {frame_count} GIF frames')
+          PY
