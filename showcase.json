@@ -3,7 +3,7 @@
   "slug": "eeg-electrode-motion-digital-twin",
   "title": "EEG Electrode Motion Digital Twin",
   "tagline": "Motion-driven Unity simulation of scalp electrode behaviour",
-  "description": "A visual portfolio showcase of an EEG electrode digital twin combining prescribed head-motion replay, distributed scalp placement, validation scenes, and simulation-experiment comparison.",
+  "description": "A visual portfolio showcase of an EEG electrode digital twin combining AprilTag motion detection, prescribed head-motion replay, distributed scalp placement, validation scenes, and simulation-experiment comparison.",
   "visibility": "portfolio-media-only",
   "source_available": false,
   "media": {
@@ -31,10 +31,30 @@
       {
         "path": "artifacts/gallery/validation-results.png",
         "alt": "Bar charts comparing head and frontal-electrode correlation and RMSE"
+      },
+      {
+        "path": "artifacts/gallery/apriltag-detection.png",
+        "alt": "AprilTag detections and pose overlays on an EEG phantom head"
+      },
+      {
+        "path": "artifacts/gallery/camera-calibration.png",
+        "alt": "Camera calibration image with detected checkerboard corners"
+      },
+      {
+        "path": "artifacts/gallery/tracking-validation.png",
+        "alt": "AprilTag displacement trajectory compared with an external reference"
       }
     ]
   },
   "metrics": [
+    {
+      "label": "AprilTag single-axis correlation",
+      "value": "0.9994"
+    },
+    {
+      "label": "Camera reprojection RMSE",
+      "value": "3.032 px"
+    },
     {
       "label": "Head replay correlation (x/y/z)",
       "value": "0.991 / 0.955 / 0.953"
@@ -45,6 +65,7 @@
     }
   ],
   "highlights": [
+    "Multi-point AprilTag motion detection",
     "Motion-driven human-head replay",
     "Distributed scalp electrode simulation",
     "Repeatable validation scenes",
@@ -56,8 +77,9 @@
     "EEG",
     "simulation",
     "motion tracking",
+    "AprilTag",
+    "computer vision",
     "validation"
   ],
-  "disclosure": "Project source, datasets, logs, calibration material, optimisation runs, and technical report are intentionally excluded."
+  "disclosure": "Project source, datasets, logs, raw calibration files, optimisation runs, and technical report are intentionally excluded."
 }
-

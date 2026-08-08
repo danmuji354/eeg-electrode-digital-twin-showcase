@@ -28,6 +28,9 @@ jobs:
               'motion-replay.png': (1600, 900),
               'validation-scenes.png': (1600, 900),
               'validation-results.png': (1600, 1200),
+              'apriltag-detection.png': (1600, 900),
+              'camera-calibration.png': (1600, 900),
+              'tracking-validation.png': (1600, 900),
           }
 
           for name, dimensions in expected.items():
