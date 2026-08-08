@@ -1,0 +1,10 @@
+metric,axis,value,unit
+apriltag_tracking_correlation,x,0.9994,correlation
+camera_reprojection_rmse,all,3.032,px
+head_replay_correlation,x,0.991,correlation
+head_replay_correlation,y,0.955,correlation
+head_replay_correlation,z,0.953,correlation
+frontal_electrode_rmse,x,1.024,mm
+frontal_electrode_rmse,y,1.823,mm
+frontal_electrode_rmse,z,0.689,mm
+

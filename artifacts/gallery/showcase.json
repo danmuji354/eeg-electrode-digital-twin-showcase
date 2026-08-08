@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "repository": "eeg-electrode-digital-twin-showcase",
+  "title": "EEG Electrode Motion Digital Twin",
+  "tagline": "AprilTag motion detection and Unity simulation of scalp electrode behaviour.",
+  "accent": "#f6852f",
+  "highlights": [
+    {
+      "label": "tracking correlation",
+      "value": "0.9994"
+    },
+    {
+      "label": "head replay r (x/y/z)",
+      "value": "0.991 / 0.955 / 0.953"
+    },
+    {
+      "label": "reprojection RMSE",
+      "value": "3.032 px"
+    }
+  ],
+  "assets": [
+    {
+      "path": "hero.png",
+      "role": "hero",
+      "width": 1600,
+      "height": 900,
+      "alt": "Dark technical concept render of a digital human head with orange scalp electrodes and motion trails."
+    },
+    {
+      "path": "apriltag-detection.png",
+      "role": "detection",
+      "width": 1600,
+      "height": 900,
+      "alt": "AprilTag detections and pose overlays on an EEG phantom head."
+    },
+    {
+      "path": "demo.gif",
+      "role": "animation",
+      "width": 960,
+      "height": 540,
+      "alt": "Animated montage of AprilTag detection, electrode placement, motion replay, and Unity validation scenes."
+    },
+    {
+      "path": "tracking-validation.png",
+      "role": "analysis",
+      "width": 1600,
+      "height": 900,
+      "alt": "AprilTag displacement trajectory compared with an external reference."
+    },
+    {
+      "path": "validation-results.png",
+      "role": "analysis",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Bar charts comparing head and frontal-electrode correlation and RMSE."
+    }
+  ],
+  "reproduce": "Portfolio media only; source, raw video, trajectories, calibration files, and experiment logs are intentionally private."
+}
+

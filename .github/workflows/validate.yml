@@ -51,7 +51,14 @@ jobs:
           assert all((root / path).is_file() for path in paths)
           assert manifest['source_available'] is False
 
-          forbidden = {'.cs', '.unity', '.prefab', '.asset', '.csv', '.fbx', '.blend', '.py', '.ipynb'}
+          card_manifest = json.loads((gallery / 'showcase.json').read_text())
+          assert card_manifest['repository'] == 'eeg-electrode-digital-twin-showcase'
+          assert all((gallery / Path(item['path']).name).is_file() for item in card_manifest['assets'])
+
+          csv_files = sorted(path.as_posix() for path in root.rglob('*.csv'))
+          assert csv_files == ['artifacts/gallery/benchmark_metrics.csv'], csv_files
+
+          forbidden = {'.cs', '.unity', '.prefab', '.asset', '.fbx', '.blend', '.py', '.ipynb'}
           leaked = [str(path) for path in root.rglob('*') if path.is_file() and path.suffix.lower() in forbidden]
           assert not leaked, f'non-showcase files found: {leaked}'
 
