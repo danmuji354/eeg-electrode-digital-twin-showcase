@@ -20,7 +20,7 @@ A visual showcase of a Unity-based digital twin built to study how scalp EEG ele
 
 ## Selected validation snapshot
 
-AprilTag tracking reached **0.9994 correlation** in the single-axis reference check. Head replay reached correlations of **0.991 / 0.955 / 0.953** across x, y, and z. Electrode-level agreement remained mixed; the lower correlations and millimetre-scale errors are retained in the result figure rather than hidden.
+AprilTag tracking reached **0.9994 correlation** in the single-axis reference check. Head replay reached correlations of **0.999 / 0.994 / 0.971** across x, y, and z. Electrode-level agreement remained mixed; the lower correlations and millimetre-scale errors are retained in the result figure rather than hidden.
 
 ![Head and frontal-electrode validation summary](artifacts/gallery/validation-results.png)
 

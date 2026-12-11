@@ -11,7 +11,7 @@
     },
     {
       "label": "head replay r (x/y/z)",
-      "value": "0.991 / 0.955 / 0.953"
+      "value": "0.999 / 0.994 / 0.971"
     },
     {
       "label": "reprojection RMSE",
